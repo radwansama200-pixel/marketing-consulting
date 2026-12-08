@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samaa El Iraqi | Marketing Data Analytics &amp; Consulting</title>
+
+  <!-- Google Fonts: Editorial Serif (Cormorant Garamond) + Crisp Corporate Sans (Montserrat & Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Configuration for Brand Tokens & Typography -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Montserrat"', '"Inter"', 'system-ui', 'sans-serif'],
+            body: ['"Inter"', '"Montserrat"', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#08080a',
+            marble: '#0e0e12',
+            surface: '#131318',
+            rosegold: {
+              light: '#f3d4be',
+              DEFAULT: '#dfb092',
+              champagne: '#e8c7ad',
+              deep: '#a67458',
+              dark: '#6e4732',
+            },
+            ivory: '#f7f3ee',
+            muted: '#b4aca4',
+          },
+          boxShadow: {
+            luxury: '0 24px 60px -15px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(223, 176, 146, 0.18)',
+            goldGlow: '0 10px 30px -5px rgba(223, 176, 146, 0.28)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base Imperial Black Marble Canvas + Champagne & Rose Gold Veins */
+    body {
+      background-color: #08080a;
+      color: #f7f3ee;
+      font-family: 'Inter', 'Montserrat', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .imperial-marble-bg {
+      background-color: #09090b;
+      background-image:
+        /* Subtle rose gold & champagne diagonal marble veins */
+        radial-gradient(ellipse at 15% 12%, rgba(223, 176, 146, 0.11) 0%, transparent 45%),
+        radial-gradient(ellipse at 86% 22%, rgba(232, 199, 173, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 70% 82%, rgba(166, 116, 88, 0.10) 0%, transparent 55%),
+        linear-gradient(122deg, transparent 22%, rgba(223, 176, 146, 0.085) 22.3%, rgba(232, 199, 173, 0.03) 22.8%, transparent 23.4%),
+        linear-gradient(125deg, transparent 48%, rgba(232, 199, 173, 0.06) 48.2%, transparent 48.7%),
+        linear-gradient(64deg, transparent 68%, rgba(223, 176, 146, 0.075) 68.2%, transparent 68.7%),
+        linear-gradient(148deg, transparent 76%, rgba(166, 116, 88, 0.09) 76.3%, transparent 77%),
+        linear-gradient(180deg, #0b0b0e 0%, #070709 50%, #0a0a0d 100%);
+    }
+
+    /* Brushed Rose Gold Metallic Finish */
+    .brushed-rosegold {
+      background: linear-gradient(
+        135deg,
+        #f5d8c3 0%,
+        #dfb092 28%,
+        #b88263 52%,
+        #ebd0ba 78%,
+        #c59071 100%
+      );
+      color: #120d0a;
+    }
+
+    .brushed-rosegold:hover {
+      background: linear-gradient(
+        135deg,
+        #fae3d2 0%,
+        #e9be9f 30%,
+        #c79172 55%,
+        #f4dcc8 80%,
+        #d39e7f 100%
+      );
+    }
+
+    /* Metallic Text Gradient */
+    .text-rosegold-gradient {
+      background: linear-gradient(120deg, #f6dbc6 0%, #dfb092 48%, #c38c6d 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Luxury Card Glass / Marble Panel */
+    .luxury-panel {
+      background: linear-gradient(160deg, rgba(22, 22, 27, 0.88) 0%, rgba(11, 11, 14, 0.94) 100%);
+      border: 1px solid rgba(223, 176, 146, 0.22);
+      backdrop-filter: blur(10px);
+    }
+
+    .luxury-panel:hover {
+      border-color: rgba(223, 176, 146, 0.42);
+    }
+
+    /* Custom Styled Radio & Checkbox Indicators */
+    .luxury-radio:checked + div,
+    .luxury-checkbox:checked + div {
+      border-color: #dfb092;
+      background: rgba(223, 176, 146, 0.12);
+      box-shadow: 0 0 0 1px rgba(223, 176, 146, 0.35);
+    }
+
+    /* Toast / Notification Banner */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.35s ease-out forwards;
+    }
+  </style>
+</head>
+
+<body class="imperial-marble-bg min-h-screen antialiased selection:bg-rosegold/30 selection:text-rosegold-light">
+  <!-- Top Subtle Brand Bar -->
+  <header class="sticky top-0 z-40 border-b border-rosegold/15 bg-obsidian/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- Brand Emblem & Title -->
+      <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-rosegold/40 bg-surface shadow-inner transition-transform duration-300 group-hover:scale-105">
+          <!-- Custom SVG Corporate Analytics Funnel & Growth Crest -->
+          <svg class="h-6 w-6 text-rosegold" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <polygon points="18,3 31,10.5 31,25.5 18,33 5,25.5 5,10.5" stroke="currentColor" stroke-width="1.3" />
+            <path d="M11 11H25L20 17.5V23L16 25V17.5L11 11Z" stroke="#f3d4be" stroke-width="1.3" stroke-linejoin="round" />
+            <path d="M21.5 13.5L26 9M26 9H22.5M26 9V12.5" stroke="#dfb092" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="block font-serif text-base font-semibold tracking-wider text-rosegold-light sm:text-lg">
+            Samaa El Iraqi
+          </span>
+          <span class="block font-sans text-[10px] font-medium uppercase tracking-[0.2em] text-muted">
+            Marketing Data Analytics &amp; Consulting
+          </span>
+        </div>
+      </a>
+
+      <!-- Navigation Links (Desktop) + Primary CTA -->
+      <div class="flex items-center gap-4 sm:gap-6">
+        <nav class="hidden md:flex items-center gap-6 text-xs font-medium uppercase tracking-[0.14em] text-muted">
+          <a href="#services" class="transition-colors hover:text-rosegold-light">Consulting Scope</a>
+          <a href="#audit-form" class="transition-colors hover:text-rosegold-light">Funnel Audit</a>
+          <a href="#direct-booking" class="transition-colors hover:text-rosegold-light">Direct Booking</a>
+        </nav>
+
+        <a
+          href="#audit-form"
+          class="brushed-rosegold rounded-xl px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] shadow-goldGlow transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-rosegold-light"
+        >
+          Book Audit
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. REFINED CORPORATE HERO SECTION -->
+    <section class="relative overflow-hidden border-b border-rosegold/15 px-4 pt-12 pb-16 sm:px-6 sm:pt-16 sm:pb-24 lg:px-8">
+      <!-- Decorative Corner Rose Gold Hairlines -->
+      <div class="pointer-events-none absolute top-6 left-6 hidden h-20 w-20 border-t border-l border-rosegold/30 sm:block" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute bottom-6 right-6 hidden h-20 w-20 border-r border-b border-rosegold/30 sm:block" aria-hidden="true"></div>
+
+      <div class="mx-auto max-w-5xl text-center">
+        <!-- Audience Tag -->
+        <div class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-rosegold/30 bg-surface/80 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-rosegold-champagne">
+          <span class="h-1.5 w-1.5 rounded-full bg-rosegold"></span>
+          <span>For Brand Owners &amp; Business Decision-Makers</span>
+        </div>
+
+        <!-- Primary Editorial Headline -->
+        <h1 class="font-serif text-4xl font-semibold leading-[1.12] tracking-tight text-ivory sm:text-5xl md:text-6xl">
+          Why Brands Lose Ad Budget
+          <span class="mt-2 block text-rosegold-gradient italic font-semibold">
+            Turn Marketing Data Into Profitable Sales
+          </span>
+        </h1>
+
+        <!-- Executive Subheadline -->
+        <p class="mx-auto mt-6 max-w-2xl font-body text-sm leading-relaxed text-muted sm:text-base md:text-lg">
+          Stop guessing which campaigns actually drive net profit. At
+          <span class="font-medium text-rosegold-light">Samaa El Iraqi | Marketing Data Analytics &amp; Consulting</span>,
+          we audit your marketing funnel, eliminate budget leakage, and turn raw campaign numbers into clear leadership decisions.
+        </p>
+
+        <!-- Primary & Secondary CTA Actions -->
+        <div class="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <a
+            href="#audit-form"
+            class="brushed-rosegold w-full rounded-xl px-7 py-4 text-xs font-bold uppercase tracking-[0.16em] shadow-goldGlow transition-transform duration-200 hover:-translate-y-0.5 sm:w-auto"
+          >
+            Request Funnel Audit &amp; Consulting
+          </a>
+          <a
+            href="#services"
+            class="w-full rounded-xl border border-rosegold/35 bg-surface/70 px-7 py-4 text-xs font-medium uppercase tracking-[0.16em] text-rosegold-light transition-colors hover:border-rosegold hover:bg-surface sm:w-auto"
+          >
+            Explore Consulting Value
+          </a>
+        </div>
+
+        <!-- Trust Strip / Key Corporate Pillars -->
+        <div class="mx-auto mt-12 grid max-w-4xl grid-cols-1 gap-3 border-t border-rosegold/15 pt-8 text-left sm:grid-cols-3 sm:gap-6">
+          <div class="rounded-xl border border-rosegold/15 bg-surface/50 p-4">
+            <p class="font-serif text-lg font-semibold text-rosegold-light">Zero Vanity Metrics</p>
+            <p class="mt-1 text-xs leading-relaxed text-muted">
+              Connect ad spend directly to qualified pipeline, real revenue, and net margin.
+            </p>
+          </div>
+          <div class="rounded-xl border border-rosegold/15 bg-surface/50 p-4">
+            <p class="font-serif text-lg font-semibold text-rosegold-light">Funnel Leakage Diagnosis</p>
+            <p class="mt-1 text-xs leading-relaxed text-muted">
+              Pinpoint exact drop-off points from first impression to repeat purchase.
+            </p>
+          </div>
+          <div class="rounded-xl border border-rosegold/15 bg-surface/50 p-4">
+            <p class="font-serif text-lg font-semibold text-rosegold-light">Executive Clarity</p>
+            <p class="mt-1 text-xs leading-relaxed text-muted">
+              Structured reporting and consulting built for founders and leadership teams.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CONCISE OVERVIEW OF SERVICES & CONSULTING VALUE -->
+    <section id="services" class="border-b border-rosegold/15 px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <div class="mx-auto max-w-6xl">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-rosegold">
+            Consulting &amp; Analytics Scope
+          </p>
+          <h2 class="mt-2 font-serif text-3xl font-semibold text-ivory sm:text-4xl">
+            Precision Analytics Built for Commercial Growth
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+            Every engagement is tailored to how your brand acquires, converts, and retains customers—giving decision-makers verifiable truth before scaling spend.
+          </p>
+        </div>
+
+        <!-- 5 Core Consulting Capabilities -->
+        <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <!-- 1. Funnel Audit -->
+          <article class="luxury-panel rounded-2xl p-6 transition-all duration-300">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-rosegold/35 bg-obsidian text-rosegold">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 4.5h18l-7.2 8.4v6.6l-3.6 1.8v-8.4L3 4.5z" />
+              </svg>
+            </div>
+            <h3 class="mt-5 font-serif text-2xl font-semibold text-rosegold-light">Funnel Audit</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Full diagnostic of traffic quality, landing/DM conversion friction, and checkout or lead drop-offs where ad budget quietly leaks.
+            </p>
+          </article>
+
+          <!-- 2. CAC & LTV Clarity -->
+          <article class="luxury-panel rounded-2xl p-6 transition-all duration-300">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-rosegold/35 bg-obsidian text-rosegold">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M21 7h-5m5 0v5" />
+              </svg>
+            </div>
+            <h3 class="mt-5 font-serif text-2xl font-semibold text-rosegold-light">CAC &amp; LTV Clarity</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Know your true Customer Acquisition Cost alongside Customer Lifetime Value so you can scale profitably without starving cash flow.
+            </p>
+          </article>
+
+          <!-- 3. ROAS vs. Net Profit -->
+          <article class="luxury-panel rounded-2xl p-6 transition-all duration-300">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-rosegold/35 bg-obsidian text-rosegold">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m4.5-14.25H9.75a2.25 2.25 0 000 4.5h4.5a2.25 2.25 0 010 4.5H8.25" />
+              </svg>
+            </div>
+            <h3 class="mt-5 font-serif text-2xl font-semibold text-rosegold-light">ROAS vs. Net Profit</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Move beyond surface ad platform ROAS by factoring product costs, fulfillment, discounts, and real contribution margin.
+            </p>
+          </article>
+
+          <!-- 4. Customer Segmentation -->
+          <article class="luxury-panel rounded-2xl p-6 transition-all duration-300">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-rosegold/35 bg-obsidian text-rosegold">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <h3 class="mt-5 font-serif text-2xl font-semibold text-rosegold-light">Customer Segmentation</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Group buyers by purchasing behavior, repeat rate, and margin contribution—stopping one-size-fits-all ad waste.
+            </p>
+          </article>
+
+          <!-- 5. Executive Reporting -->
+          <article class="luxury-panel rounded-2xl p-6 transition-all duration-300 md:col-span-2 lg:col-span-2">
+            <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+              <div>
+                <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-rosegold/35 bg-obsidian text-rosegold">
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 16V9m5 7V5m5 11v-4" />
+                  </svg>
+                </div>
+                <h3 class="mt-5 font-serif text-2xl font-semibold text-rosegold-light">Executive Reporting</h3>
+                <p class="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+                  Clear, decision-ready summaries and dashboard structures that translate multi-channel marketing numbers into actionable priorities for founders and executives.
+                </p>
+              </div>
+              <a
+                href="#audit-form"
+                class="inline-flex shrink-0 items-center justify-center rounded-xl border border-rosegold/40 bg-obsidian/80 px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-rosegold-light transition-colors hover:border-rosegold hover:bg-rosegold/10"
+              >
+                Start Intake &rarr;
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 & 4. INTERACTIVE "MARKETING DATA & FUNNEL AUDIT REQUEST" FORM + CONFIRMATION STATE -->
+    <section id="audit-form" class="px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+      <div class="mx-auto max-w-4xl">
+        <!-- Section Header -->
+        <div class="mb-10 text-center">
+          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-rosegold">
+            Consulting Intake &amp; Diagnostic Request
+          </p>
+          <h2 class="mt-2 font-serif text-3xl font-semibold text-ivory sm:text-4xl md:text-5xl">
+            Marketing Data &amp; Funnel Audit Request
+          </h2>
+          <p class="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+            Complete the brief below so we can review your brand context, spot budget leakage across your funnel, and prepare a focused consulting session.
+          </p>
+        </div>
+
+        <!-- Main Luxury Container -->
+        <div class="luxury-panel rounded-3xl p-6 shadow-luxury sm:p-10">
+          <!-- FORM VIEW -->
+          <form id="funnelAuditForm" novalidate class="space-y-8">
+            <!-- Global Validation Summary Alert (Hidden unless errors exist) -->
+            <div
+              id="formErrorBanner"
+              role="alert"
+              class="hidden rounded-xl border border-red-400/50 bg-red-950/40 px-4 py-3.5 text-sm text-red-200"
+            >
+              <p class="font-semibold text-red-100">Please review the highlighted fields before submitting:</p>
+              <ul id="formErrorList" class="mt-1.5 list-disc pl-5 text-xs text-red-200/90 space-y-1"></ul>
+            </div>
+
+            <!-- PART A: BRAND & CONTACT DETAILS -->
+            <div class="space-y-6 border-b border-rosegold/15 pb-8">
+              <div class="flex items-center gap-3">
+                <span class="flex h-7 w-7 items-center justify-center rounded-full border border-rosegold/50 font-serif text-sm font-semibold text-rosegold-light">
+                  01
+                </span>
+                <h3 class="font-serif text-2xl font-semibold text-rosegold-light">
+                  Brand &amp; Decision-Maker Details
+                </h3>
+              </div>
+
+              <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                <!-- Full Name & Role -->
+                <div>
+                  <label for="fullNameRole" class="block text-xs font-semibold uppercase tracking-[0.12em] text-ivory">
+                    Full Name &amp; Role <span class="text-rosegold">*</span>
+                  </label>
+                  <p class="mt-1 text-xs text-muted">e.g., Omar Mansour — Founder / Managing Director</p>
+                  <input
+                    id="fullNameRole"
+                    name="fullNameRole"
+                    type="text"
+                    required
+                    placeholder="Your full name and role"
+                    class="mt-2.5 w-full rounded-xl border border-rosegold/25 bg-obsidian/90 px-4 py-3 text-sm text-ivory placeholder-muted/50 transition-colors focus:border-rosegold focus:outline-none focus:ring-1 focus:ring-rosegold"
+                  />
+                  <p data-error-for="fullNameRole" class="mt-1.5 hidden text-xs text-red-300"></p>
+                </div>
+
+                <!-- Brand / Company Name -->
+                <div>
+                  <label for="brandName" class="block text-xs font-semibold uppercase tracking-[0.12em] text-ivory">
+                    Brand / Company Name <span class="text-rosegold">*</span>
+                  </label>
+                  <p class="mt-1 text-xs text-muted">Legal or trading brand name</p>
+                  <input
+                    id="brandName"
+                    name="brandName"
+                    type="text"
+                    required
+                    placeholder="e.g., Atelier Noura / Apex Retail"
+                    class="mt-2.5 w-full rounded-xl border border-rosegold/25 bg-obsidian/90 px-4 py-3 text-sm text-ivory placeholder-muted/50 transition-colors focus:border-rosegold focus:outline-none focus:ring-1 focus:ring-rosegold"
+                  />
+                  <p data-error-for="brandName" class="mt-1.5 hidden text-xs text-red-300"></p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                <!-- Website or Instagram / Social Page Link -->
+                <div>
+                  <label for="socialOrWebsite" class="block text-xs font-semibold uppercase tracking-[0.12em] text-ivory">
+                    Website or Instagram / Social Page Link <span class="text-rosegold">*</span>
+                  </label>
+                  <p class="mt-1 text-xs text-muted">Store URL, corporate site, or @handle / profile link</p>
+                  <input
+                    id="socialOrWebsite"
+                    name="socialOrWebsite"
+                    type="text"
+                    required
+                    placeholder="https://instagram.com/yourbrand or https://yourbrand.com"
+                    class="mt-2.5 w-full rounded-xl border border-rosegold/25 bg-obsidian/90 px-4 py-3 text-sm text-ivory placeholder-muted/50 transition-colors focus:border-rosegold focus:outline-none focus:ring-1 focus:ring-rosegold"
+                  />
+                  <p data-error-for="socialOrWebsite" class="mt-1.5 hidden text-xs text-red-300"></p>
+                </div>
+
+                <!-- Preferred Contact Method (Email or WhatsApp with Country Code) -->
+                <div>
+                  <label for="preferredContact" class="block text-xs font-semibold uppercase tracking-[0.12em] text-ivory">
+                    Preferred Contact Method (Email or WhatsApp with Country Code) <span class="text-rosegold">*</span>
+                  </label>
+                  <p class="mt-1 text-xs text-muted">e.g., WhatsApp +20 10 1234 5678 or name@company.com</p>
+                  <input
+                    id="preferredContact"
+                    name="preferredContact"
+                    type="text"
+                    required
+                    placeholder="+20 ... / WhatsApp or email@company.com"
+                    class="mt-2.5 w-full rounded-xl border border-rosegold/25 bg-obsidian/90 px-4 py-3 text-sm text-ivory placeholder-muted/50 transition-colors focus:border-rosegold focus:outline-none focus:ring-1 focus:ring-rosegold"
+                  />
+                  <p data-error-for="preferredContact" class="mt-1.5 hidden text-xs text-red-300"></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- PART B: AD SPEND & CURRENT DATA TRACKING -->
+            <div class="space-y-7 border-b border-rosegold/15 pb-8">
+              <div class="flex items-center gap-3">
+                <span class="flex h-7 w-7 items-center justify-center rounded-full border border-rosegold/50 font-serif text-sm font-semibold text-rosegold-light">
+                  02
+                </span>
+                <h3 class="font-serif text-2xl font-semibold text-rosegold-light">
+                  Ad Spend &amp; Analytics Infrastructure
+                </h3>
+              </div>
+
+              <!-- Approximate Monthly Ad Spend -->
+              <div>
+                <fieldset>
+                  <legend class="text-xs font-semibold uppercase tracking-[0.12em] text-ivory">
+                    Approximate Monthly Ad Spend <span class="text-rosegold">*</span>
+                  </legend>
+                  <p class="mt-1 text-xs text-muted">Select the range closest to your current monthly paid media spend.</p>
+
+                  <div class="mt-3.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <label class="cursor-pointer">
+                      <input type="radio" name="monthlySpend" value="Under $1,000 / Under 50,000 EGP" class="luxury-radio sr-only" />
+                      <div class="flex items-center justify-between rounded-xl border border-rosegold/20 bg-obsidian/75 px-4 py-3.5 text-sm text-ivory transition-all hover:border-rosegold/50">
+                        <span>Under $1,000 / Under 50,000 EGP</span>
+                        <span class="h-3.5 w-3.5 rounded-full border border-rosegold/60"></span>
+                      </div>
+                    </label>
+
+                    <label class="cursor-pointer">
+                      <input type="radio" name="monthlySpend" value="$1,000 - $5,000 / 50,000 - 250,000 EGP" class="luxury-radio sr-only" />
+                      <div class="flex items-center justify-between rounded-xl border border-rosegold/20 bg-obsidian/75 px-4 py-3.5 text-sm text-ivory transition-all hover:border-rosegold/50">
+                        <span>$1,000 - $5,000 / 50,000 - 250,000 EGP</span>
+                        <span class="h-3.5 w-3.5 rounded-full border border-rosegold/60"></span>
+                      </div>
+                    </label>
+
+                    <label class="cursor-pointer">
+                      <input type="radio" name="monthlySpend" value="$5,000 - $15,000 / 250,000 - 750,000 EGP" class="luxury-radio sr-only" />
+                      <div class="flex items-center justify-between rounded-xl border border-rosegold/20 bg-obsidian/75 px-4 py-3.5 text-sm text-ivory transition-all hover:border-rosegold/50">
+                        <span>$5,000 - $15,000 / 250,000 - 750,000 EGP</span>
+                        <span class="h-3.5 w-3.5 rounded-full border border-rosegold/60"></span>
+                      </div>
+                    </label>
+
+                    <label class="cursor-pointer">
+                      <input type="radio" name="monthlySpend" value="$15,000+ / 750,000+ EGP" class="luxury-radio sr-only" />
+                      <div class="flex items-center justify-between rounded-xl border border-rosegold/20 bg-obsidian/75 px-4 py-3.5 text-sm text-ivory transition-all hover:border-rosegold/50">
+                        <span>$15,000+ / 750,000+ EGP</span>
+                        <span class="h-3.5 w-3.5 rounded-full border border-rosegold/60"></span>
+                      </div>
+                    </label>
+                  </div>
+                  <p data-error-for="monthlySpend" class="mt-1.5 hidden text-xs text-red-300"></p>
+                </fieldset>
+              </div>
+
+              <!-- Where Marketing & Sales Data Is Currently Tracked (Checkboxes) -->
+              <div>
+                <fieldset>
+                  <legend class="text-xs font-semibold uppercase tracking-[0.12em] text-ivory">
+                    Where Marketing &amp; Sales Data Is Currently Tracked <span class="text-rosegold">*</span>
+                  </legend>
+                  <p class="mt-1 text-xs text-muted">Select all platforms or tools your team currently uses.</p>
+
+                  <div class="mt-3.5 space-y-2.5">
+                    <label class="cursor-pointer block">
+                      <input
+                        type="checkbox"
+                        name="trackingSources"
+                        value="Meta Ads Manager / TikTok / Google Ads dashboards"
+                        class="luxury-checkbox sr-only"
+                      />
+                      <div class="flex items-center gap-3 rounded-xl border border-rosegold/20 bg-obsidian/75 px-4 py-3 text-sm text-ivory transition-all hover:border-rosegold/50">
+                        <span class="flex h-4 w-4 shrink-0 items-center justify-center rounded border border-rosegold/60 text-[10px] text-rosegold-light">&#10003;</span>
+                        <span>Meta Ads Manager / TikTok / Google Ads dashboards</span>
+                      </div>
+                    </label>
+
+                    <label class="cursor-pointer block">
+                      <input
+                        type="checkbox"
+                        name="trackingSources"
+                        value="Excel / Google Sheets"
+                        class="luxury-checkbox sr-only"
+                      />
+                      <div class="flex items-center gap-3 rounded-xl border border-rosegold/20 bg-obsidian/75 px-4 py-3 text-sm text-ivory transition-all hover:border-rosegold/50">
+                        <span class="flex h-4 w-4 shrink-0 items-center justify-center rounded border border-rosegold/60 text-[10px] text-rosegold-light">&#10003;</span>
+                        <span>Excel / Google Sheets</span>
+                      </div>
+                    </label>
+
+                    <label class="cursor-pointer block">
+                      <input
+                        type="checkbox"
+                        name="trackingSources"
+                        value="Power BI / BI Dashboards"
+                        class="luxury-checkbox sr-only"
+                      />
+                      <div class="flex items-center gap-3 rounded-xl border border-rosegold/20 bg-obsidian/75 px-4 py-3 text-sm text-ivory transition-all hover:border-rosegold/50">
+                        <span class="flex h-4 w-4 shrink-0 items-center justify-center rounded border border-rosegold/60 text-[10px] text-rosegold-light">&#10003;</span>
+                        <span>Power BI / BI Dashboards</span>
+                      </div>
+                    </label>
+
+                    <label class="cursor-pointer block">
+                      <input
+                        type="checkbox"
+                        name="trackingSources"
+                        value="E-commerce platform reports like Shopify / WooCommerce"
+                        class="luxury-checkbox sr-only"
+                      />
+                      <div class="flex items-center gap-3 rounded-xl border border-rosegold/20 bg-obsidian/75 px-4 py-3 text-sm text-ivory transition-all hover:border-rosegold/50">
+                        <span class="flex h-4 w-4 shrink-0 items-center justify-center rounded border border-rosegold/60 text-[10px] text-rosegold-light">&#10003;</span>
+                        <span>E-commerce platform reports like Shopify / WooCommerce</span>
+                      </div>
+                    </label>
+
+                    <label class="cursor-pointer block">
+                      <input
+                        type="checkbox"
+                        name="trackingSources"
+                        value="Mostly manual / No centralized tracking yet"
+                        class="luxury-checkbox sr-only"
+                      />
+                      <div class="flex items-center gap-3 rounded-xl border border-rosegold/20 bg-obsidian/75 px-4 py-3 text-sm text-ivory transition-all hover:border-rosegold/50">
+                        <span class="flex h-4 w-4 shrink-0 items-center justify-center rounded border border-rosegold/60 text-[10px] text-rosegold-light">&#10003;</span>
+                        <span>Mostly manual / No centralized tracking yet</span>
+                      </div>
+                    </label>
+                  </div>
+                  <p data-error-for="trackingSources" class="mt-1.5 hidden text-xs text-red-300"></p>
+                </fieldset>
+              </div>
+            </div>
+
+            <!-- PART C: PRIMARY CHALLENGE & CURRENT SITUATION -->
+            <div class="space-y-6">
+              <div class="flex items-center gap-3">
+                <span class="flex h-7 w-7 items-center justify-center rounded-full border border-rosegold/50 font-serif text-sm font-semibold text-rosegold-light">
+                  03
+                </span>
+                <h3 class="font-serif text-2xl font-semibold text-rosegold-light">
+                  Priority Bottleneck &amp; Growth Goal
+                </h3>
+              </div>
+
+              <!-- Primary Challenge to Fix First -->
+              <div>
+                <label for="primaryChallenge" class="block text-xs font-semibold uppercase tracking-[0.12em] text-ivory">
+                  Primary Challenge to Fix First <span class="text-rosegold">*</span>
+                </label>
+                <p class="mt-1 text-xs text-muted">Choose the single biggest bottleneck holding back your profitable scale right now.</p>
+                <select
+                  id="primaryChallenge"
+                  name="primaryChallenge"
+                  required
+                  class="mt-2.5 w-full rounded-xl border border-rosegold/25 bg-obsidian/90 px-4 py-3.5 text-sm text-ivory transition-colors focus:border-rosegold focus:outline-none focus:ring-1 focus:ring-rosegold"
+                >
+                  <option value="" disabled selected class="bg-obsidian text-muted">
+                    Select your primary challenge...
+                  </option>
+                  <option value="Rising CAC & ad spend leakage without clear profit" class="bg-obsidian text-ivory">
+                    CAC / Ad Spend Leakage — High ad spend or rising acquisition cost (CAC) with unclear profit
+                  </option>
+                  <option value="High traffic/interest but low actual sales conversion" class="bg-obsidian text-ivory">
+                    Low Sales Conversion — Strong clicks, messages, or reach but weak conversion to paying customers
+                  </option>
+                  <option value="Unclear ROAS vs. real net profit margins" class="bg-obsidian text-ivory">
+                    ROAS vs. Net Profit Margins — Surface ROAS looks fine while real net profit stays unclear
+                  </option>
+                  <option value="Lack of customer segmentation & LTV / retention visibility" class="bg-obsidian text-ivory">
+                    Customer Segmentation &amp; LTV / Retention — Treating all buyers the same with weak repeat-purchase visibility
+                  </option>
+                  <option value="Need executive reporting & decision dashboards" class="bg-obsidian text-ivory">
+                    Executive Reporting &amp; Dashboards — Fragmented numbers with no clear leadership view for scaling
+                  </option>
+                </select>
+                <p data-error-for="primaryChallenge" class="mt-1.5 hidden text-xs text-red-300"></p>
+              </div>
+
+              <!-- Free-Text Paragraph Field for Current Situation & Desired Outcome -->
+              <div>
+                <label for="situationAndOutcome" class="block text-xs font-semibold uppercase tracking-[0.12em] text-ivory">
+                  Current Situation &amp; Desired Outcome <span class="text-rosegold">*</span>
+                </label>
+                <p class="mt-1 text-xs text-muted">
+                  Share what is happening in your campaigns or sales funnel today, and what outcome would make a consulting session a win for your business.
+                </p>
+                <textarea
+                  id="situationAndOutcome"
+                  name="situationAndOutcome"
+                  rows="4"
+                  required
+                  placeholder="Describe your current funnel, ad performance, margin/tracking challenges, and the target outcome you want over the next 30–90 days..."
+                  class="mt-2.5 w-full rounded-xl border border-rosegold/25 bg-obsidian/90 px-4 py-3.5 text-sm leading-relaxed text-ivory placeholder-muted/50 transition-colors focus:border-rosegold focus:outline-none focus:ring-1 focus:ring-rosegold"
+                ></textarea>
+                <p data-error-for="situationAndOutcome" class="mt-1.5 hidden text-xs text-red-300"></p>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="pt-2">
+              <button
+                type="submit"
+                class="brushed-rosegold w-full rounded-xl px-8 py-4 text-xs font-bold uppercase tracking-[0.18em] shadow-goldGlow transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-rosegold-light sm:text-sm"
+              >
+                Submit Funnel Audit Request
+              </button>
+              <p class="mt-3 text-center text-xs text-muted">
+                Confidential brand review — prepared for <span class="text-rosegold-light">Samaa El Iraqi | Marketing Data Analytics &amp; Consulting</span>.
+              </p>
+            </div>
+          </form>
+
+          <!-- CONFIRMATION & BRIEF SUMMARY VIEW (Hidden until valid submission) -->
+          <div id="confirmationPanel" class="hidden space-y-6 animate-fade-up" aria-live="polite">
+            <div class="rounded-2xl border border-rosegold/40 bg-obsidian/90 p-6 sm:p-8">
+              <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-rosegold/40 bg-rosegold/10 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-rosegold-light">
+                <span>&#10003;</span>
+                <span>Audit Brief Logged</span>
+              </div>
+
+              <!-- Exact Required Confirmation Message -->
+              <p id="exactConfirmationText" class="font-serif text-xl leading-relaxed text-ivory sm:text-2xl">
+                Thank you—your request has been received. We review every submission carefully before scheduling. If your brand is a good fit for a focused analytics &amp; funnel audit session, we will reach out via your preferred contact method with next steps and available times.
+              </p>
+              <p class="mt-4 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-rosegold">
+                Samaa El Iraqi | Marketing Data Analytics &amp; Consulting
+              </p>
+            </div>
+
+            <!-- Clean Submitted Summary -->
+            <div class="rounded-2xl border border-rosegold/20 bg-surface/70 p-5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-rosegold/15 pb-3">
+                <h3 class="font-serif text-xl font-semibold text-rosegold-light">Submitted Audit Summary</h3>
+                <span id="submissionTimestamp" class="text-[11px] text-muted"></span>
+              </div>
+              <dl id="summaryDetails" class="mt-4 grid grid-cols-1 gap-4 text-sm sm:grid-cols-2"></dl>
+            </div>
+
+            <!-- Action Buttons: Copy Brief, Download Brief (.txt), Edit / New Submission -->
+            <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <button
+                type="button"
+                id="copyBriefBtn"
+                class="brushed-rosegold flex-1 rounded-xl px-5 py-3.5 text-xs font-bold uppercase tracking-[0.14em] shadow-goldGlow transition-transform hover:-translate-y-0.5"
+              >
+                Copy Audit Brief
+              </button>
+              <button
+                type="button"
+                id="downloadBriefBtn"
+                class="flex-1 rounded-xl border border-rosegold/40 bg-obsidian px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-rosegold-light transition-colors hover:border-rosegold hover:bg-rosegold/10"
+              >
+                Export Brief (.TXT)
+              </button>
+              <button
+                type="button"
+                id="editOrResetBtn"
+                class="rounded-xl border border-rosegold/25 bg-transparent px-5 py-3.5 text-xs font-medium uppercase tracking-[0.14em] text-muted transition-colors hover:border-rosegold/60 hover:text-ivory"
+              >
+                Edit / Submit Another
+              </button>
+            </div>
+
+            <!-- Inline Feedback Toast -->
+            <div
+              id="actionFeedback"
+              class="hidden rounded-xl border border-rosegold/35 bg-rosegold/10 px-4 py-2.5 text-center text-xs font-medium text-rosegold-light"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIRECT BOOKING / WHATSAPP / CALENDLY QUICK-LINK SECTION -->
+    <section id="direct-booking" class="border-t border-rosegold/15 bg-obsidian/60 px-4 py-14 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-5xl">
+        <div class="luxury-panel rounded-2xl p-6 sm:p-8">
+          <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+            <div class="max-w-xl">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-rosegold">
+                Instant Scheduling &amp; Bio Link Setup
+              </p>
+              <h3 class="mt-1.5 font-serif text-2xl font-semibold text-ivory sm:text-3xl">
+                Prefer Direct WhatsApp or Calendly Scheduling?
+              </h3>
+              <p class="mt-2 text-xs leading-relaxed text-muted sm:text-sm">
+                Use the quick-connect buttons below for immediate outreach, or update the <code class="rounded bg-obsidian px-1.5 py-0.5 text-rosegold-light">BOOKING_CONFIG</code> constants in the code with your live WhatsApp number and Calendly/Cal.com URL.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-3 sm:flex-row lg:shrink-0">
+              <a
+                id="whatsappQuickLink"
+                href="https://wa.me/201000000000?text=Hello%20Samaa%2C%20I%20would%20like%20to%20book%20a%20Marketing%20Data%20Analytics%20%26%20Funnel%20Audit%20consulting%20session."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="brushed-rosegold inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-xs font-bold uppercase tracking-[0.14em] shadow-goldGlow transition-transform hover:-translate-y-0.5"
+              >
+                <span>WhatsApp Consulting</span>
+                <span aria-hidden="true">&nearr;</span>
+              </a>
+
+              <a
+                id="calendlyQuickLink"
+                href="https://calendly.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 rounded-xl border border-rosegold/40 bg-obsidian px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-rosegold-light transition-colors hover:border-rosegold hover:bg-rosegold/10"
+              >
+                <span>Open Calendly</span>
+                <span aria-hidden="true">&nearr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Luxury Corporate Footer -->
+  <footer class="border-t border-rosegold/15 px-4 py-8 text-center sm:px-6 lg:px-8">
+    <p class="font-serif text-lg font-semibold tracking-wide text-rosegold-light">
+      Samaa El Iraqi | Marketing Data Analytics &amp; Consulting
+    </p>
+    <p class="mt-1 text-xs text-muted">
+      Funnel Audits &bull; CAC &amp; LTV Clarity &bull; Profitable Growth Strategy
+    </p>
+  </footer>
+
+  <!-- Interactive Application Logic -->
+  <script>
+    /**
+     * Easily plug in your live WhatsApp number (with country code, digits only, e.g. "201012345678")
+     * and your Calendly / Cal.com scheduling link before publishing.
+     */
+    const BOOKING_CONFIG = {
+      brandSignature: 'Samaa El Iraqi | Marketing Data Analytics & Consulting',
+      whatsappNumber: '201000000000',
+      whatsappDefaultMessage:
+        'Hello Samaa, I would like to book a Marketing Data Analytics & Funnel Audit consulting session.',
+      calendlyUrl: 'https://calendly.com/',
+    };
+
+    const EXACT_CONFIRMATION_MESSAGE =
+      'Thank you—your request has been received. We review every submission carefully before scheduling. If your brand is a good fit for a focused analytics & funnel audit session, we will reach out via your preferred contact method with next steps and available times.';
+
+    // Store latest formatted brief for one-click copy or export
+    let latestBriefText = '';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Configure direct WhatsApp & Calendly links from BOOKING_CONFIG
+      const waLinkEl = document.getElementById('whatsappQuickLink');
+      const calLinkEl = document.getElementById('calendlyQuickLink');
+
+      if (waLinkEl) {
+        const encodedMsg = encodeURIComponent(BOOKING_CONFIG.whatsappDefaultMessage);
+        waLinkEl.href = `https://wa.me/${BOOKING_CONFIG.whatsappNumber}?text=${encodedMsg}`;
+      }
+      if (calLinkEl) {
+        calLinkEl.href = BOOKING_CONFIG.calendlyUrl;
+      }
+
+      const form = document.getElementById('funnelAuditForm');
+      const confirmationPanel = document.getElementById('confirmationPanel');
+      const errorBanner = document.getElementById('formErrorBanner');
+      const errorList = document.getElementById('formErrorList');
+      const copyBtn = document.getElementById('copyBriefBtn');
+      const downloadBtn = document.getElementById('downloadBriefBtn');
+      const editOrResetBtn = document.getElementById('editOrResetBtn');
+
+      // Clear individual field error on user interaction
+      form.querySelectorAll('input, select, textarea').forEach((field) => {
+        field.addEventListener('input', () => clearFieldError(field.name));
+        field.addEventListener('change', () => clearFieldError(field.name));
+      });
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        const data = collectFormData(form);
+        const errors = validateFormData(data);
+
+        clearAllErrors();
+
+        if (errors.length > 0) {
+          displayValidationErrors(errors);
+          errorBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          return;
+        }
+
+        latestBriefText = formatBriefAsText(data);
+        renderConfirmationSummary(data);
+
+        form.classList.add('hidden');
+        confirmationPanel.classList.remove('hidden');
+        confirmationPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      copyBtn.addEventListener('click', () => {
+        if (!latestBriefText) return;
+        copyTextFallbackSafe(latestBriefText);
+      });
+
+      downloadBtn.addEventListener('click', () => {
+        if (!latestBriefText) return;
+        downloadBriefFile(latestBriefText);
+      });
+
+      editOrResetBtn.addEventListener('click', () => {
+        confirmationPanel.classList.add('hidden');
+        form.classList.remove('hidden');
+        hideActionFeedback();
+        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    /**
+     * Collects all values from the Marketing Data & Funnel Audit Request form.
+     */
+    function collectFormData(form) {
+      const fullNameRole = form.elements.fullNameRole.value.trim();
+      const brandName = form.elements.brandName.value.trim();
+      const socialOrWebsite = form.elements.socialOrWebsite.value.trim();
+      const preferredContact = form.elements.preferredContact.value.trim();
+
+      const selectedSpendRadio = form.querySelector('input[name="monthlySpend"]:checked');
+      const monthlySpend = selectedSpendRadio ? selectedSpendRadio.value : '';
+
+      const trackingSources = Array.from(
+        form.querySelectorAll('input[name="trackingSources"]:checked')
+      ).map((cb) => cb.value);
+
+      const primaryChallenge = form.elements.primaryChallenge.value;
+      const situationAndOutcome = form.elements.situationAndOutcome.value.trim();
+
+      return {
+        fullNameRole,
+        brandName,
+        socialOrWebsite,
+        preferredContact,
+        monthlySpend,
+        trackingSources,
+        primaryChallenge,
+        situationAndOutcome,
+      };
+    }
+
+    /**
+     * Validates required fields and returns an array of { field, message }.
+     */
+    function validateFormData(data) {
+      const errors = [];
+
+      if (!data.fullNameRole || data.fullNameRole.length < 2) {
+        errors.push({
+          field: 'fullNameRole',
+          message: 'Please enter your full name and role.',
+        });
+      }
+
+      if (!data.brandName) {
+        errors.push({
+          field: 'brandName',
+          message: 'Please enter your brand or company name.',
+        });
+      }
+
+      if (!data.socialOrWebsite) {
+        errors.push({
+          field: 'socialOrWebsite',
+          message: 'Please provide your website URL or Instagram / social page link.',
+        });
+      }
+
+      if (!data.preferredContact) {
+        errors.push({
+          field: 'preferredContact',
+          message: 'Please provide your preferred contact method (WhatsApp with country code or Email).',
+        });
+      }
+
+      if (!data.monthlySpend) {
+        errors.push({
+          field: 'monthlySpend',
+          message: 'Please select your approximate monthly ad spend.',
+        });
+      }
+
+      if (!data.trackingSources || data.trackingSources.length === 0) {
+        errors.push({
+          field: 'trackingSources',
+          message: 'Please select at least one option for where marketing & sales data is tracked.',
+        });
+      }
+
+      if (!data.primaryChallenge) {
+        errors.push({
+          field: 'primaryChallenge',
+          message: 'Please choose the primary challenge you want to fix first.',
+        });
+      }
+
+      if (!data.situationAndOutcome || data.situationAndOutcome.length < 15) {
+        errors.push({
+          field: 'situationAndOutcome',
+          message: 'Please share a brief overview (at least 15 characters) of your current situation and desired outcome.',
+        });
+      }
+
+      return errors;
+    }
+
+    /**
+     * Displays both field-level error messages and the top summary alert.
+     */
+    function displayValidationErrors(errors) {
+      const errorBanner = document.getElementById('formErrorBanner');
+      const errorList = document.getElementById('formErrorList');
+
+      errorList.innerHTML = '';
+
+      errors.forEach(({ field, message }) => {
+        const li = document.createElement('li');
+        li.textContent = message;
+        errorList.appendChild(li);
+
+        const errorEl = document.querySelector(`[data-error-for="${field}"]`);
+        if (errorEl) {
+          errorEl.textContent = message;
+          errorEl.classList.remove('hidden');
+        }
+      });
+
+      errorBanner.classList.remove('hidden');
+    }
+
+    function clearFieldError(fieldName) {
+      if (!fieldName) return;
+      const errorEl = document.querySelector(`[data-error-for="${fieldName}"]`);
+      if (errorEl) {
+        errorEl.textContent = '';
+        errorEl.classList.add('hidden');
+      }
+      const anyVisible = Array.from(document.querySelectorAll('[data-error-for]')).some(
+        (el) => !el.classList.contains('hidden')
+      );
+      if (!anyVisible) {
+        document.getElementById('formErrorBanner').classList.add('hidden');
+      }
+    }
+
+    function clearAllErrors() {
+      document.querySelectorAll('[data-error-for]').forEach((el) => {
+        el.textContent = '';
+        el.classList.add('hidden');
+      });
+      document.getElementById('formErrorList').innerHTML = '';
+      document.getElementById('formErrorBanner').classList.add('hidden');
+    }
+
+    /**
+     * Renders the clean summary cards inside the confirmation panel.
+     */
+    function renderConfirmationSummary(data) {
+      const summaryContainer = document.getElementById('summaryDetails');
+      const timestampEl = document.getElementById('submissionTimestamp');
+
+      timestampEl.textContent = new Date().toLocaleString([], {
+        dateStyle: 'medium',
+        timeStyle: 'short',
+      });
+
+      const items = [
+        { label: 'Full Name & Role', value: data.fullNameRole },
+        { label: 'Brand / Company', value: data.brandName },
+        { label: 'Website / Social Page', value: data.socialOrWebsite },
+        { label: 'Preferred Contact', value: data.preferredContact },
+        { label: 'Monthly Ad Spend', value: data.monthlySpend },
+        { label: 'Primary Challenge', value: data.primaryChallenge },
+        {
+          label: 'Data Tracking Stack',
+          value: data.trackingSources.join(' • '),
+          fullWidth: true,
+        },
+        {
+          label: 'Current Situation & Desired Outcome',
+          value: data.situationAndOutcome,
+          fullWidth: true,
+        },
+      ];
+
+      summaryContainer.innerHTML = '';
+
+      items.forEach((item) => {
+        const wrapper = document.createElement('div');
+        wrapper.className = item.fullWidth
+          ? 'sm:col-span-2 rounded-xl border border-rosegold/15 bg-obsidian/70 p-3.5'
+          : 'rounded-xl border border-rosegold/15 bg-obsidian/70 p-3.5';
+
+        const dt = document.createElement('dt');
+        dt.className = 'text-[11px] font-semibold uppercase tracking-[0.14em] text-rosegold';
+        dt.textContent = item.label;
+
+        const dd = document.createElement('dd');
+        dd.className = 'mt-1 whitespace-pre-line text-sm text-ivory';
+        dd.textContent = item.value;
+
+        wrapper.appendChild(dt);
+        wrapper.appendChild(dd);
+        summaryContainer.appendChild(wrapper);
+      });
+    }
+
+    /**
+     * Formats the submitted brief into a clean plain-text document for copy or export.
+     */
+    function formatBriefAsText(data) {
+      return [
+        'MARKETING DATA & FUNNEL AUDIT BRIEF',
+        BOOKING_CONFIG.brandSignature,
+        '------------------------------------------------------------',
+        `Full Name & Role: ${data.fullNameRole}`,
+        `Brand / Company Name: ${data.brandName}`,
+        `Website or Instagram / Social Page: ${data.socialOrWebsite}`,
+        `Preferred Contact Method: ${data.preferredContact}`,
+        `Approximate Monthly Ad Spend: ${data.monthlySpend}`,
+        `Current Data Tracking: ${data.trackingSources.join(', ')}`,
+        `Primary Challenge to Fix First: ${data.primaryChallenge}`,
+        '',
+        'Current Situation & Desired Outcome:',
+        data.situationAndOutcome,
+        '------------------------------------------------------------',
+        EXACT_CONFIRMATION_MESSAGE,
+        BOOKING_CONFIG.brandSignature,
+      ].join('\n');
+    }
+
+    /**
+     * Copies text using execCommand fallback so it works reliably inside embedded preview frames.
+     */
+    function copyTextFallbackSafe(text) {
+      try {
+        const tempTextarea = document.createElement('textarea');
+        tempTextarea.value = text;
+        tempTextarea.setAttribute('readonly', '');
+        tempTextarea.style.position = 'fixed';
+        tempTextarea.style.left = '-9999px';
+        document.body.appendChild(tempTextarea);
+        tempTextarea.select();
+        const copied = document.execCommand('copy');
+        document.body.removeChild(tempTextarea);
+
+        if (copied) {
+          showActionFeedback('Audit brief copied to clipboard.');
+        } else {
+          showActionFeedback('Unable to copy automatically—use "Export Brief (.TXT)" instead.');
+        }
+      } catch (err) {
+        showActionFeedback('Unable to copy automatically—use "Export Brief (.TXT)" instead.');
+      }
+    }
+
+    /**
+     * Triggers a client-side .txt file download of the submitted audit brief.
+     */
+    function downloadBriefFile(text) {
+      try {
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'Samaa-El-Iraqi-Funnel-Audit-Brief.txt';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showActionFeedback('Audit brief downloaded as Samaa-El-Iraqi-Funnel-Audit-Brief.txt.');
+      } catch (err) {
+        showActionFeedback('Could not download file in this environment. Try "Copy Audit Brief".');
+      }
+    }
+
+    function showActionFeedback(message) {
+      const banner = document.getElementById('actionFeedback');
+      banner.textContent = message;
+      banner.classList.remove('hidden');
+    }
+
+    function hideActionFeedback() {
+      const banner = document.getElementById('actionFeedback');
+      banner.textContent = '';
+      banner.classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
